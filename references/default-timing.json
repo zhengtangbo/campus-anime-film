@@ -1,0 +1,220 @@
+{
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "totalFrames": 911,
+  "shots": [
+    {
+      "id": "S01",
+      "startFrame": 0,
+      "frames": 51,
+      "visualRole": "航拍校区与城市天际线"
+    },
+    {
+      "id": "S02",
+      "startFrame": 51,
+      "frames": 30,
+      "visualRole": "雪地广场远景",
+      "transition": {
+        "type": "dissolve",
+        "frames": 9
+      }
+    },
+    {
+      "id": "S03",
+      "startFrame": 81,
+      "frames": 43,
+      "visualRole": "同一路线靠近学生",
+      "transition": {
+        "type": "dissolve",
+        "frames": 7
+      }
+    },
+    {
+      "id": "S04",
+      "startFrame": 124,
+      "frames": 33,
+      "visualRole": "仰光的学生侧脸",
+      "transition": {
+        "type": "dissolve",
+        "frames": 9
+      }
+    },
+    {
+      "id": "S05",
+      "startFrame": 157,
+      "frames": 32,
+      "visualRole": "暖光回到校园外景",
+      "transition": {
+        "type": "dissolve",
+        "frames": 6
+      }
+    },
+    {
+      "id": "S06",
+      "startFrame": 189,
+      "frames": 25,
+      "visualRole": "走廊地面窗格反光"
+    },
+    {
+      "id": "S07",
+      "startFrame": 214,
+      "frames": 18,
+      "visualRole": "从走廊抬头看窗",
+      "transition": {
+        "type": "dissolve",
+        "frames": 5
+      }
+    },
+    {
+      "id": "S08",
+      "startFrame": 232,
+      "frames": 18,
+      "visualRole": "共同亮区回切暖外景",
+      "transition": {
+        "type": "dissolve",
+        "frames": 8
+      }
+    },
+    {
+      "id": "S09",
+      "startFrame": 250,
+      "frames": 42,
+      "visualRole": "本校地标正面"
+    },
+    {
+      "id": "S10",
+      "startFrame": 292,
+      "frames": 20,
+      "visualRole": "柱列或连廊横移"
+    },
+    {
+      "id": "S11",
+      "startFrame": 312,
+      "frames": 37,
+      "visualRole": "斜俯地标与校园轴线"
+    },
+    {
+      "id": "S12",
+      "startFrame": 349,
+      "frames": 23,
+      "visualRole": "真实运动会入场全景"
+    },
+    {
+      "id": "S13",
+      "startFrame": 372,
+      "frames": 22,
+      "visualRole": "跑道旗阵人群"
+    },
+    {
+      "id": "S14",
+      "startFrame": 394,
+      "frames": 23,
+      "visualRole": "同学欢呼近景"
+    },
+    {
+      "id": "S15",
+      "startFrame": 417,
+      "frames": 28,
+      "visualRole": "地标仰拍接视线"
+    },
+    {
+      "id": "S16",
+      "startFrame": 445,
+      "frames": 36,
+      "visualRole": "真活动表演"
+    },
+    {
+      "id": "S17",
+      "startFrame": 481,
+      "frames": 21,
+      "visualRole": "跑道竞赛"
+    },
+    {
+      "id": "S18",
+      "startFrame": 502,
+      "frames": 52,
+      "visualRole": "由地标高处揭出低处路径"
+    },
+    {
+      "id": "S19",
+      "startFrame": 554,
+      "frames": 56,
+      "visualRole": "较长的校内场地或水系广景"
+    },
+    {
+      "id": "S20",
+      "startFrame": 610,
+      "frames": 22,
+      "visualRole": "辨识走廊或小路回环"
+    },
+    {
+      "id": "S21",
+      "startFrame": 632,
+      "frames": 31,
+      "visualRole": "雪地广场学生背影"
+    },
+    {
+      "id": "S22",
+      "startFrame": 663,
+      "frames": 4,
+      "visualRole": "四帧仰拍星芒",
+      "transition": {
+        "type": "match",
+        "frames": 0
+      }
+    },
+    {
+      "id": "S23",
+      "startFrame": 667,
+      "frames": 25,
+      "visualRole": "贴地反光及长影",
+      "transition": {
+        "type": "match",
+        "frames": 0
+      }
+    },
+    {
+      "id": "S24",
+      "startFrame": 692,
+      "frames": 28,
+      "visualRole": "同一角色背影跟行"
+    },
+    {
+      "id": "S25",
+      "startFrame": 720,
+      "frames": 32,
+      "visualRole": "学生用餐近景"
+    },
+    {
+      "id": "S26",
+      "startFrame": 752,
+      "frames": 34,
+      "visualRole": "宿舍室内门框近景"
+    },
+    {
+      "id": "S27",
+      "startFrame": 786,
+      "frames": 28,
+      "visualRole": "生活空间亮窗纵深"
+    },
+    {
+      "id": "S28",
+      "startFrame": 814,
+      "frames": 27,
+      "visualRole": "食堂或宿舍外景"
+    },
+    {
+      "id": "S29",
+      "startFrame": 841,
+      "frames": 41,
+      "visualRole": "暖光校园全景"
+    },
+    {
+      "id": "S30",
+      "startFrame": 882,
+      "frames": 29,
+      "visualRole": "安静的地标小景"
+    }
+  ]
+}
