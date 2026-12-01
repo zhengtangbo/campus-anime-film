@@ -17,17 +17,22 @@ $archiveHash = '1bba7cd6d771df48485c396b8d5f1e06f9bc93cd648b0552013c30f90aeaaa40
 if ($env:OS -ne 'Windows_NT') {
     throw 'On this platform follow the BrowserSkill upstream installation guide.'
 }
-if (-not $SkillBase) {
-    $SkillBase = if (Test-Path -LiteralPath 'D:\' -PathType Container) { 'D:\skill' }
-    else { Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'CodexPortableSkills' }
-}
 if (-not $DiscoveryRoot) {
     $DiscoveryRoot = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.codex\skills'
 }
-$SkillBase = [IO.Path]::GetFullPath($SkillBase)
 $DiscoveryRoot = [IO.Path]::GetFullPath($DiscoveryRoot)
-$sourceSkill = Join-Path $SkillBase 'browser-skill'
 $discovery = Join-Path $DiscoveryRoot 'browser-skill'
+if (-not $SkillBase) {
+    $existing = Get-Item -LiteralPath $discovery -Force -ErrorAction SilentlyContinue
+    $linkTarget = [string] @($existing.Target)[0]
+    $SkillBase = if ($linkTarget -and [IO.Path]::IsPathRooted($linkTarget) -and (Split-Path -Leaf $linkTarget) -eq 'browser-skill') {
+        Split-Path -Parent $linkTarget
+    } else {
+        Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'CodexPortableSkills'
+    }
+}
+$SkillBase = [IO.Path]::GetFullPath($SkillBase)
+$sourceSkill = Join-Path $SkillBase 'browser-skill'
 $defaultCli = Join-Path $SkillBase '_tools\BrowserSkill\bsk.exe'
 $verifiedSourceFiles = @('SKILL.md', 'references/environment.md', 'references/help-and-recovery.md')
 
@@ -142,6 +147,7 @@ if (Test-Path -LiteralPath $CliPath -PathType Leaf) {
 [ordered]@{
     cli_path = $CliPath
     cli_version = $version
+    agent_skill_source = $sourceSkill
     agent_skill_entry = $discovery
     agent_skill_ready = Test-SkillFiles $discovery
 } | ConvertTo-Json
