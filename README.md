@@ -1,8 +1,8 @@
 # Campus Anime Film · 校园动画短片
 
-一个可安装到本机的 Codex 技能。输入大学名后，Codex 自查校区、校门题字、教学楼和真实校园活动，绘制并剪辑约 30 秒的手绘风校园短片，交付 MP4 和本地剪映分镜草稿。
+一个可安装到本机的 Codex 技能。输入大学名后，Codex 自查校区、校门题字、教学楼和真实校园活动，绘制并剪辑约 30 秒的手绘风校园短片，直接交付可播放的 MP4。需要回改时可同时保留剪映草稿。
 
-制作流程来自安徽大学磬苑和广州铁职院科教城样片。它按每所学校重新取材，参考磬苑版的景别、视差、光线接镜和节奏。可以得到同类效果，实际画面取决于该校的素材和可用的图像生成能力。
+v7.0 采用安徽大学磬苑 v14 和广州铁职院科教城的迭代经验。安大 v14 在 30.37 秒内安排 18 个段落，用可读的地标、连续的空间运镜、固定机位的天气变化和按帧对位的声音组成短片。实际画面取决于该学校的资料与可用的图像生成能力。[安徽大学 v14 案例](references/ahu-example.md) · [帧级分镜](references/ahu-v14-timing.json)
 
 ## 安装
 
@@ -29,8 +29,9 @@ git clone https://github.com/zhengtangbo/campus-anime-film.git ~/.codex/skills/c
 
 - **默认成片**　1920×1080、60 fps、1822 帧，约 30.37 秒。
 - **素材来源**　先用校方或可靠公开资料。真实校名、活动横幅和铭文逐个核验，校园生活可结合本校建筑合理演绎。关键广角缺机位时才启用浏览器补查。
-- **创意接镜**　选少量与画面有关系的动作。磬苑例片用狮头的亮点接看台弧线，书页掠镜接食堂，近柱遮住切点后露出塑像。[安徽大学案例](references/ahu-example.md) · [运镜与转场制作](references/camera-and-transition.md)
-- **参考与原声**　用户可提供自己有权使用的参考视频。仅给学校名时，技能在当前项目中生成同规格的原创节拍和音轨。仓库收录节奏表与制作经验，不分发原参考影片、原声和学校照片。
+- **镜头与节奏**　按校园全景、地标、盛会与生活细节分配时长。视角绕行用近、中、远景的视差，固定机位用云影、细雨、倒影和热气表现时间。磬苑 v14 用红旗掠镜露出文典阁，书页翻进热汤近景，片尾从刘文典像后撤并停在全景。[运镜与转场制作](references/camera-and-transition.md)
+- **配乐与环境音**　可沿用用户确认的参考配乐。仅给学校名时可生成原创节拍和音轨。将远近人声、雨声、脚步、翻页和铃声按新剪点放入混音，再导出 MP4。[声音与成片交付](references/sound-and-delivery.md)
+- **公开包**　包含可执行的工作流程、工具脚本和示例数据。每所学校的图片、参考片与原声另在对应项目中准备。
 
 ## 本地运行条件
 
@@ -45,7 +46,7 @@ python scripts/generate_reference.py --output work/demo-reference.mp4
 ffprobe -v error -show_entries stream=codec_name,avg_frame_rate,nb_frames -of json work/demo-reference.mp4
 ~~~
 
-实际成片与脚本生成的参考音轨可用 `scripts/finish.py` 逐包校验。镜头重复、标牌和预合成转场用 `scripts/audit_shots.py` 与 `scripts/audit_camera.py` 检查。
+交付时用 `scripts/finish.py` 封装 MP4。沿用参考原声时逐包校验。加入环境音与拟音时，用 `scripts/mix_cues.py` 生成等长 WAV，传给 `finish.py --mixed-audio`。两条路径都核验音画和全片解码。镜头重复、标牌和预合成转场用 `scripts/audit_shots.py` 与 `scripts/audit_camera.py` 检查。
 
 ## 许可
 

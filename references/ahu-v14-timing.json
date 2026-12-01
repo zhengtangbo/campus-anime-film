@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "example": "安徽大学磬苑校区 v14",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "totalFrames": 1822,
+  "durationSecondsExact": "911/30",
+  "frameConvention": "零基、尾后。普通叠化跨剪辑点居中，其帧数已经计入全片长度。",
+  "adaptation": "用当前学校的证据替换画面职责对应的地点或事件。按素材和用户的节奏要求重分帧数，再检查边界、总长、去重和题字。",
+  "shots": [
+    {
+      "id": "S01",
+      "scene": "磬苑航拍",
+      "startFrame": 0,
+      "endFrameExclusive": 122,
+      "frames": 122,
+      "visualRole": "校区定位与轴线总览",
+      "motion": "带校名、从近到远拉开，给校园轴线和城市轮廓留出时间",
+      "evidence": "校方航拍、校区地图和楼群位置",
+      "transition": {
+        "type": "start",
+        "frames": 0
+      }
+    },
+    {
+      "id": "S02",
+      "scene": "雪后石阶",
+      "startFrame": 122,
+      "endFrameExclusive": 214,
+      "frames": 92,
+      "visualRole": "从全景切换至季节细节",
+      "motion": "固定相机，白云在树后缓移，暖光和云影落在石阶与雪面",
+      "evidence": "磬苑校园布局及石阶环境，雪后天气为动画演绎",
+      "transition": {
+        "type": "dissolve",
+        "frames": 14
+      }
+    },
+    {
+      "id": "S03",
+      "scene": "磬苑南门",
+      "startFrame": 214,
+      "endFrameExclusive": 320,
+      "frames": 106,
+      "visualRole": "建立主入口和校名识别",
+      "motion": "从近地前场向外侧门楣推进并抬升，让校名字层随投影且留有停顿",
+      "evidence": "校门实拍和横梁外侧题字",
+      "transition": {
+        "type": "dissolve",
+        "frames": 10
+      }
+    },
+    {
+      "id": "S04",
+      "scene": "博学南楼",
+      "startFrame": 320,
+      "endFrameExclusive": 402,
+      "frames": 82,
+      "visualRole": "交代教学区楼群",
+      "motion": "保持楼体机位，暖光局部扫过湿路",
+      "evidence": "校方建筑航拍及楼体、道路关系",
+      "transition": {
+        "type": "dissolve",
+        "frames": 10
+      }
+    },
+    {
+      "id": "S05",
+      "scene": "教学连廊",
+      "startFrame": 402,
+      "endFrameExclusive": 485,
+      "frames": 83,
+      "visualRole": "进入教学内部并建立空间深度",
+      "motion": "沿纵深推进，近窗框与廊尽头产生不同位移",
+      "evidence": "实拍门窗、连廊和地面结构",
+      "transition": {
+        "type": "dissolve",
+        "frames": 12
+      }
+    },
+    {
+      "id": "S06",
+      "scene": "磬苑西门",
+      "startFrame": 485,
+      "endFrameExclusive": 567,
+      "frames": 82,
+      "visualRole": "补足另一入口及校园边界",
+      "motion": "固定门体，湿地上的反射在有限区域缓移",
+      "evidence": "实拍遮棚与栅门，独立地点字幕",
+      "transition": {
+        "type": "dissolve",
+        "frames": 10
+      }
+    },
+    {
+      "id": "S07",
+      "scene": "博学北楼",
+      "startFrame": 567,
+      "endFrameExclusive": 644,
+      "frames": 77,
+      "visualRole": "以不同机位识别教学建筑",
+      "motion": "横过近柱并露出玻璃连桥",
+      "evidence": "校方玻璃连桥与北楼轮廓",
+      "transition": {
+        "type": "dissolve",
+        "frames": 10
+      }
+    },
+    {
+      "id": "S08",
+      "scene": "磬苑东门",
+      "startFrame": 644,
+      "endFrameExclusive": 739,
+      "frames": 95,
+      "visualRole": "门区和后方图书馆建立空间关系",
+      "motion": "石牌校名、后方文典阁屋顶字和前场水纹同框",
+      "evidence": "校方东门全景，独立核对石牌与屋顶两处校名",
+      "transition": {
+        "type": "dissolve",
+        "frames": 10
+      }
+    },
+    {
+      "id": "S09",
+      "scene": "运动会举旗",
+      "startFrame": 739,
+      "endFrameExclusive": 837,
+      "frames": 98,
+      "visualRole": "校园真实盛会",
+      "motion": "保留队形和人物足部，旗面在旗杆左侧起伏，近处红布掠过画面",
+      "evidence": "校方第 60 届田径运动会开幕式报道和场地图像",
+      "transition": {
+        "type": "dissolve",
+        "frames": 8
+      }
+    },
+    {
+      "id": "S10",
+      "scene": "文典阁",
+      "startFrame": 837,
+      "endFrameExclusive": 949,
+      "frames": 112,
+      "visualRole": "图书馆主地标",
+      "motion": "红旗掠离后从右斜角环绕至近正面，屋顶题字随镜头",
+      "evidence": "校方图书馆多角度图像及屋顶题字",
+      "transition": {
+        "type": "flag-occlusion",
+        "frames": 0
+      }
+    },
+    {
+      "id": "S11",
+      "scene": "笃行北楼",
+      "startFrame": 949,
+      "endFrameExclusive": 1087,
+      "frames": 138,
+      "visualRole": "辨认有纵深的院落式建筑",
+      "motion": "绕庭院展现前后楼翼及玻璃通廊视差，留出开阔前景",
+      "evidence": "校方院落实拍，楼翼和走廊作定位，独立地点字幕",
+      "transition": {
+        "type": "dissolve",
+        "frames": 10
+      }
+    },
+    {
+      "id": "S12",
+      "scene": "琵琶湖太阳雨",
+      "startFrame": 1087,
+      "endFrameExclusive": 1237,
+      "frames": 150,
+      "visualRole": "放慢节奏展示湖水和天气",
+      "motion": "固定视点，以波面法线调节夕阳局部反射，近远雨滴及小涟漪随水面透视",
+      "evidence": "湖岸实景为地貌依据，细雨与光斑为动画演绎",
+      "transition": {
+        "type": "dissolve",
+        "frames": 12
+      }
+    },
+    {
+      "id": "S13",
+      "scene": "磬苑北门",
+      "startFrame": 1237,
+      "endFrameExclusive": 1315,
+      "frames": 78,
+      "visualRole": "补齐第四个门区",
+      "motion": "保留石柱竖向校名与岗亭，反光局限在湿路",
+      "evidence": "实拍柱面、岗亭和石柱题字",
+      "transition": {
+        "type": "dissolve",
+        "frames": 10
+      }
+    },
+    {
+      "id": "S14",
+      "scene": "檐下风铃",
+      "startFrame": 1315,
+      "endFrameExclusive": 1403,
+      "frames": 88,
+      "visualRole": "从外景转入贴近物件的生活细节",
+      "motion": "纸尾随微风变化，铜铃绕固定挂点摆动，背景湖水细动",
+      "evidence": "琵琶湖地貌取自校园实景，檐下风铃为场面设计",
+      "transition": {
+        "type": "dissolve",
+        "frames": 12
+      }
+    },
+    {
+      "id": "S15",
+      "scene": "阅报点书页",
+      "startFrame": 1403,
+      "endFrameExclusive": 1477,
+      "frames": 74,
+      "visualRole": "室内静场与遮挡过门",
+      "motion": "窗光滑过桌面，页角从书脊抬起再掠向镜面",
+      "evidence": "校方阅报空间的门窗与陈设，桌上书页为场面设计",
+      "transition": {
+        "type": "dissolve",
+        "frames": 12
+      }
+    },
+    {
+      "id": "S16",
+      "scene": "榴园热汤",
+      "startFrame": 1477,
+      "endFrameExclusive": 1570,
+      "frames": 93,
+      "visualRole": "食堂近景与蒸汽",
+      "motion": "纸页沿同一路径退出，贴近汤碗，蒸汽受窗光照亮",
+      "evidence": "榴园食堂为校园地点，餐桌和汤碗为近景演绎",
+      "transition": {
+        "type": "page-occlusion",
+        "frames": 0
+      }
+    },
+    {
+      "id": "S17",
+      "scene": "笃行南楼",
+      "startFrame": 1570,
+      "endFrameExclusive": 1638,
+      "frames": 68,
+      "visualRole": "从生活近景回到校园尺度",
+      "motion": "使用独立斜俯构图，暖光掠过楼体及地面",
+      "evidence": "校区地图与校方航拍交叉辨认楼群位置",
+      "transition": {
+        "type": "dissolve",
+        "frames": 10
+      }
+    },
+    {
+      "id": "S18",
+      "scene": "刘文典像与文典阁",
+      "startFrame": 1638,
+      "endFrameExclusive": 1822,
+      "frames": 184,
+      "visualRole": "校园记忆与全景收束",
+      "motion": "近柱掠过后露出塑像与铭文，再拉开至文典阁全景稳停",
+      "evidence": "塑像实拍及铭文，多角度场景用于对齐文典阁",
+      "transition": {
+        "type": "dissolve",
+        "frames": 12
+      }
+    }
+  ],
+  "handoffs": [
+    {
+      "from": 825,
+      "peak": 837,
+      "to": 849,
+      "lastVisibleFrame": 843,
+      "element": "红旗",
+      "note": "右移布边跨剪辑点继续出画，836 和 837 全遮挡。"
+    },
+    {
+      "from": 1449,
+      "peak": 1477,
+      "to": 1493,
+      "element": "书页",
+      "note": "页角从固定书脊抬起，跨切点沿原动势退出，露出暖光汤碗。"
+    },
+    {
+      "from": 1638,
+      "peak": 1665,
+      "to": 1744,
+      "element": "近廊柱与文典阁",
+      "note": "近柱掠过后继续后退，到远景稳定停留。前后层各有不同位移。"
+    }
+  ],
+  "audioCues": [
+    {
+      "frame": 800,
+      "event": "旗面轻抖拟音"
+    },
+    {
+      "frame": 835,
+      "event": "近处旗布掠镜"
+    },
+    {
+      "frame": 1087,
+      "endFrameExclusive": 1237,
+      "event": "琵琶湖细雨底声随两端渐入渐出"
+    },
+    {
+      "frame": 1124,
+      "event": "近处雨滴落水"
+    },
+    {
+      "frame": 1156,
+      "event": "近处雨滴落水"
+    },
+    {
+      "frame": 1193,
+      "event": "近处雨滴落水"
+    },
+    {
+      "frame": 1358,
+      "event": "风铃锤轻触起音"
+    },
+    {
+      "frame": 1460,
+      "event": "纸角离开书页"
+    },
+    {
+      "frame": 1477,
+      "event": "页缘过镜后切入汤碗"
+    },
+    {
+      "frame": 1490,
+      "event": "很轻的热气声底"
+    },
+    {
+      "frame": 1510,
+      "event": "瓷碗轻触"
+    },
+    {
+      "frame": 1665,
+      "event": "近廊柱掠过"
+    }
+  ]
+}

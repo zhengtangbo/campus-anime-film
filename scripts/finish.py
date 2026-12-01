@@ -1,4 +1,4 @@
-"""Mux reference AAC audio unchanged and verify a Remotion picture timeline."""
+"""Export and verify a campus film with reference AAC or a finished sound mix."""
 
 import argparse
 from contextlib import ExitStack
@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from fractions import Fraction
 import hashlib
 import json
+from math import lcm
 from pathlib import Path
 import re
 import subprocess
@@ -160,6 +161,33 @@ def stream_copy(inputs, mappings, destination):
     )
 
 
+def mixed_audio_summary(path, picture):
+    media = stream_summary(path)
+    audio = stream_by_type(media, "audio")
+    if len(media["streams"]) != 1 or path.suffix.lower() != ".wav" or not audio["codec_name"].startswith("pcm_"):
+        raise ValueError("--mixed-audio expects a standalone PCM WAV.")
+    if (audio.get("sample_rate"), audio.get("channels")) != ("48000", 2):
+        raise ValueError("The mixed WAV must be 48 kHz stereo.")
+    mix_start = time_value(audio, "start_pts") if "start_pts" in audio else 0
+    if Fraction(picture["start_seconds_exact"]) or mix_start:
+        raise ValueError("The silent picture and mixed WAV must start at zero.")
+    samples = round(Fraction(picture["duration_seconds_exact"]) * 48000)
+    duration = Fraction(samples, 48000)
+    if time_value(audio, "duration_ts") != duration:
+        raise ValueError(f"Mixed WAV length must be {samples} samples at 48 kHz.")
+    return media, duration
+
+
+def mux_mix(picture, mixed, destination, video_stream):
+    timescale = lcm(48000, Fraction(video_stream["time_base"]).denominator)
+    run(
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-n",
+        "-i", picture, "-i", mixed, "-map", "0:v:0", "-map", "1:a:0",
+        "-map_metadata", "-1", "-map_chapters", "-1", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
+        "-movie_timescale", timescale, "-movflags", "+faststart", destination,
+    )
+
+
 def outputs_for(args, inputs):
     selected = vars(args)
     paths = {
@@ -181,9 +209,14 @@ def outputs_for(args, inputs):
 
 def finish(args):
     reference, picture = args.reference.resolve(strict=True), args.picture.resolve(strict=True)
-    if not reference.is_file() or not picture.is_file():
-        raise ValueError("Reference and picture must be files.")
-    paths = outputs_for(args, {reference, picture})
+    mixed = getattr(args, "mixed_audio", None)
+    inputs = {reference, picture}
+    if mixed is not None:
+        mixed = mixed.resolve(strict=True)
+        inputs.add(mixed)
+    if not all(path.is_file() for path in inputs):
+        raise ValueError("All input paths must be files.")
+    paths = outputs_for(args, inputs)
     source_media, picture_media = stream_summary(reference), stream_summary(picture)
     source_video = video_timeline(reference, stream_by_type(source_media, "video"))
     picture_stream = stream_by_type(picture_media, "video")
@@ -203,10 +236,15 @@ def finish(args):
     if args.size and (picture_video["width"], picture_video["height"]) != args.size:
         raise ValueError(f"Picture coded size is {picture_video['width']}x{picture_video['height']}.")
 
-    source_audio = stream_by_type(source_media, "audio")
-    if source_audio["codec_name"] != "aac":
-        raise ValueError("This workflow requires a reference with an AAC audio stream.")
-    source_packets, source_audio_verification = audio_packets(reference, source_audio)
+    reference_audio = {}
+    if mixed is None or "extract_audio" in paths:
+        source_audio = stream_by_type(source_media, "audio")
+        if source_audio["codec_name"] != "aac":
+            raise ValueError("Copying or extracting the original needs an AAC reference audio stream.")
+        source_packets, source_audio_verification = audio_packets(reference, source_audio)
+        reference_audio["audio_packets"] = source_audio_verification
+    if mixed is not None:
+        mix_media, mix_duration = mixed_audio_summary(mixed, picture_video)
 
     with ExitStack() as stack:
         staged = {}
@@ -216,22 +254,34 @@ def finish(args):
             staged[name] = Path(directory, path.name)
 
         final = staged["output"]
-        stream_copy([picture, reference], ["0:v:0", "1:a:0"], final)
+        if mixed is None:
+            stream_copy([picture, reference], ["0:v:0", "1:a:0"], final)
+        else:
+            mux_mix(picture, mixed, final, picture_stream)
         final_media = stream_summary(final)
         final_video = video_timeline(final, stream_by_type(final_media, "video"))
         if final_video != picture_video:
             raise ValueError("MP4 remux changed the verified picture timeline or geometry.")
-        final_audio_verification = verify_audio(
-            source_audio, source_packets, final, stream_by_type(final_media, "audio"),
-        )
-
         checks = {
             "requested_frame_rate_and_decoded_count_match": True,
             "reference_start_and_duration_match_exactly": True,
             "reference_display_aspect_ratio_matches": True,
             "picture_timeline_preserved_on_remux": True,
-            "aac_configuration_packets_timestamps_and_trim_match": True,
         }
+        final_audio = stream_by_type(final_media, "audio")
+        if mixed is None:
+            final_audio_details = verify_audio(source_audio, source_packets, final, final_audio)
+            checks["aac_configuration_packets_timestamps_and_trim_match"] = True
+        else:
+            if (final_audio["codec_name"], final_audio["sample_rate"], final_audio["channels"]) != ("aac", "48000", 2):
+                raise ValueError("The final mix must be AAC at 48 kHz stereo.")
+            if time_value(final_audio, "start_pts") or time_value(final_audio, "duration_ts") != mix_duration:
+                raise ValueError("AAC mux did not preserve the mixed WAV's timeline.")
+            _, final_audio_details = audio_packets(final, final_audio)
+            checks["mixed_audio_duration_and_start_preserved"] = True
+        run("ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-xerror", "-i", final,
+            "-map", "0:v:0", "-map", "0:a:0", "-f", "null", "-")
+        checks["complete_audio_and_video_decode"] = True
         if args.fps_multiplier == 1:
             checks["reference_frame_rate_and_decoded_count_match"] = True
         report = {
@@ -240,17 +290,19 @@ def finish(args):
             "fps_multiplier": args.fps_multiplier,
             "reference": {
                 "path": str(reference), **source_media, "video": source_video,
-                "audio_packets": source_audio_verification,
+                **reference_audio,
             },
             "silent_picture": {
                 "path": str(picture), **picture_media, "video": picture_video,
             },
             "output": {
                 "path": str(paths["output"]), **final_media, "video": final_video,
-                "audio_packets": final_audio_verification,
+                "audio_packets": final_audio_details,
             },
             "checks": checks,
         }
+        if mixed is not None:
+            report["mixed_audio"] = {"path": str(mixed), **mix_media, "duration_seconds_exact": str(mix_duration)}
         if "extract_audio" in staged:
             audio_only = staged["extract_audio"]
             stream_copy([reference], ["0:a:0"], audio_only)
@@ -287,6 +339,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--report", type=Path, help="Defaults to the output with .verification.json suffix")
     parser.add_argument("--extract-audio", type=Path, help="Also write a verified .m4a for the editing timeline")
+    parser.add_argument("--mixed-audio", type=Path, help="Use a frame-matched 48 kHz stereo PCM WAV for the MP4 audio")
     parser.add_argument("--size", type=dimensions, help="Optional exact output size, e.g. 1920x1080")
     parser.add_argument(
         "--fps-multiplier", type=int, choices=(1, 2), default=1,
